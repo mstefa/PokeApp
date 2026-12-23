@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - 2026-12-20
+
+### Added
+- **Health Endpoint Keep-Alive Specification & Unit Tests:**
+  - `api/docs/specs/health-keep-alive.md`: Specification detailing the `/health` database keep-alive table query for external uptime monitors (UptimeRobot / Supabase).
+  - `api/tests/unit/health.spec.ts`: Unit tests verifying `GET /health`, `HEAD /health`, database query failure (`503`), and shutting-down (`503`) responses.
+
+### Changed
+- **Health Endpoint Database Check:**
+  - `api/src/app.ts`: Updated `/health` to run `Type.findOne({ attributes: ['id'] })` instead of `conn.authenticate()` so health checks touch a real database table.
+  - `api/tests/integration/health.integration.spec.ts`: Updated DB failure spy to `Type.findOne` and added a `HEAD /health` test case.
+  - `api/docs/specs/api-specification.md`: Documented `GET /health` (and `HEAD /health`).
+
 ## [Unreleased] - 2026-10-25
 
 ### Added

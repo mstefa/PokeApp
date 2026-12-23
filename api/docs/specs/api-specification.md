@@ -31,3 +31,9 @@
 - **Use Case:** `TypesFetcher`
 - **Description:** Retrieves all available pokemon types.
 - **Response:** `Type[]`
+
+## 6. Health Check
+- **Endpoint:** `GET /health` (also supports `HEAD /health`)
+- **Description:** Verifies server availability and executes a lightweight 1-row read against the `types` table to confirm database connectivity and register real database activity.
+- **Response (`200`):** `{ status: 'ok', database: 'connected' }`
+- **Response (`503`):** `{ status: 'unhealthy', message: string, database: 'disconnected' | 'unknown' }`
