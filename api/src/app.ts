@@ -1,7 +1,7 @@
 import express, { Express, Router } from 'express';
 import morgan from 'morgan';
 import { registerRoutes } from './routes/index';
-import { conn } from './infrastructure/persistence/sequelize';
+import { Type } from './infrastructure/persistence/sequelize';
 import { logger } from './shared/logger';
 
 export interface AppOptions {
@@ -63,7 +63,7 @@ export const createApp = (options?: AppOptions): Express => {
     }
 
     try {
-      await conn.authenticate();
+      await Type.findOne({ attributes: ['id'] });
       res.json({
         status: 'ok',
         database: 'connected',
